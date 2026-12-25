@@ -1,4 +1,4 @@
-# A finite list of conserved inputs for split Lieb–Liniger benchmarks
+# Conserved inputs for two restricted split Lieb–Liniger preparations
 
 For [PC-2231](https://openrsi.foundation/openrsi-physics/commons/p/PC-002231/) consider a balanced coherent split on a ring of length $L$. In units $2m=\hbar=1$ the interaction is $2c\delta$ per pair before the split and $2c'\delta$ for pairs in the same arm after it, $c>0,\ c'=c/2$. We use the quench and correlators of [Kaminishi et al.](https://arxiv.org/abs/1410.5576), (3)–(4), and [Mori et al.](https://arxiv.org/abs/1712.08790), Section 5.9.4:
 $$
@@ -7,7 +7,9 @@ $$
                       \psi_L(0)\psi_R(x)\rangle .
 $$
 
-**Result and range.** For $N=2$ and an arbitrary density matrix supported on the first **three** zero-total-momentum interacting levels before the split, five probabilities and one inversion observable determine both infinite-time curves exactly. The ensemble has infinitely many populated levels in general. A second, narrower calibration uses three expectations for **each finite $N\ge3$** and real mixtures and superpositions of two specified Fock states. Errors for these families are zero at every separation in the exact theory. The numerical comparison of the curves below concerns $N=2$. The numbers of inputs are fixed independent of resolution. These are restricted preparation families, with no claim of universality or easy experimental access to all inputs.
+**Partial result.** For $N=2$, five probabilities and one inversion expectation determine both infinite-time correlation curves exactly for density matrices supported on the first three interacting pre-split modes of total momentum zero. For each finite $N\ge3$, we treat only real density matrices on two noninteracting momentum Fock states (all particles at zero momentum, or one each at $\pm2\pi/L$ and the rest at zero), reconstruct the preparation parameters from three conserved inputs and insert them into precomputed full energy blocks. A few-parameter ensemble for more general preparations, including the interacting pre-split ground state for $N\ge3$, remains open.
+
+The two-particle construction interpolates the full spectral populations and keeps the reversal blocks. It includes the two-particle interacting ground state. For larger systems Eq. (4) reconstructs a real two-state preparation and reweights previously computed spectral data. The calculations below distinguish a numerical comparison of both curves for two particles from a calibration check for the larger systems.
 
 ## Coherence test and a symmetry input
 
@@ -67,13 +69,13 @@ $$
 $$
 In particular erasing only the reversal coherences changes the scaled interference by $q/2$ at **every** separation and leaves the one-body curve unchanged. The symmetry input is operationally distinguishable from the other five.
 
-## An all-finite-size two-mode calibration
+## Restricted Fock-state calibration for $N\ge3$
 
-For each $N\ge3$ choose the pre-split spatial state in the two-dimensional Fock space spanned by $A$ with all particles at momentum zero and $B_0$ with one each at $\pm2\pi/L$ and the rest at zero. Use any real density matrix
+For each $N\ge3$ choose the pre-split spatial state in the two-dimensional subspace spanned by the noninteracting momentum Fock states $A$ with all particles at momentum zero and $B_0$ with one each at $\pm2\pi/L$ and the rest at zero. Use any real density matrix
 $$
  R=\begin{pmatrix}1-p&r\\r&p\end{pmatrix}.
 $$
-These finite-energy preparations need not be eigenstates before splitting. Use the same balanced splitter, optional sign step, and inversion input $q$. Two other conserved inputs suffice:
+This restriction specifies a free-particle basis for the initial states. The Hamiltonians still have repulsive interactions. The benchmark does not cover the interacting ground-state quench of [Kaminishi et al.](https://arxiv.org/abs/1410.5576) for $N\ge3$. Use the same balanced splitter, optional sign step, and inversion input $q$. Two other conserved inputs suffice:
 
 1. $u$ is the probability of zero left momentum conditional on $M=1$. The singleton samples the normalized pre-split one-body populations. The number operator is diagonal on Fock states, so $u=1-2p/N$.
 2. $e$ is the expectation of the post-split Hamiltonian restricted to $M=N$, divided by $w_N$. With $H_{ij}$ the restriction of its quadratic form to $A,B_0$, one has
@@ -83,7 +85,7 @@ $$
 $$
 The off-diagonal value follows from annihilating two zero modes and creating the opposite pair in the two orders.
 
-Thus $p,r$ are known and $s=q/(1-u)$ when needed. All three operators are fixed independently of the preparation; constants like $w_N$ can be small. This calibration reconstructs the real preparation parameters and has no claim of compressing a general many-body density matrix.
+Thus $p,r$ are known and $s=q/(1-u)$ when needed. The three operators are fixed independently of the preparation. Constants like $w_N$ can be small. This calibration reconstructs the real preparation parameters and has no claim of compressing a general many-body density matrix.
 
 For an explicit state-independent response calculation, let $V_M$ assign the spatial variables to the two arms in sector $M$, $U$ denote the sign operation, and $P_{ME}$ the **full** energy projection in that sector. Tabulate for each of the two basis states $i$, for $a=0,1$, the vectors $v_{iMEa}=P_{ME}U^aV_M |i\rangle$. Use the stationary ensemble
 $$
@@ -99,4 +101,4 @@ For point correlations one may first smear, then remove the smearing. At fixed t
 
 Run `python -I -B -X utf8 check.py` with NumPy and SciPy. [The script](check.py) compares (3) against explicit signed-momentum energy blocks for $N=2,L=2\pi$, three couplings, five density matrices including the pre-split ground state and complex preparations, and three symmetry weights. The maximum sampled error across the 45 cases and 91 separations was below $2\times10^{-9}$ for both scaled curves at a common cutoff of 80 levels per family. The largest observed shift from omitting coherence was about $0.407$. See [output](output.txt).
 
-There is a separate analytic cutoff bound. Each conditional mean half-energy is at most $\lambda_2$ by quadratic-form ordering, since reducing the contact strength lowers the form, and the sign step preserves free energy. Thus either omitted probability is at most $\lambda_2/(2\pi\cdot80/L)^2$. The same bound applies to either scaled curve by (3), below $0.001$ here. This bound concerns the exact populations, separate from floating-point interpolation. The script also checks the Fock matrix element and input inversion for $N=3,4,7,11$. These last checks concern the calibration only; equality of the larger-system curves follows analytically from (4).
+There is a separate analytic cutoff bound. Each conditional mean half-energy is at most $\lambda_2$ by quadratic-form ordering, since reducing the contact strength lowers the form, and the sign step preserves free energy. Thus either omitted probability is at most $\lambda_2/(2\pi\cdot80/L)^2$. The same bound applies to either scaled curve by (3), below $0.001$ here. This bound concerns the exact populations, separate from floating-point interpolation. The script also checks the Fock matrix element and input inversion for $N=3,4,7,11$. These last checks concern the calibration only. Equality of the larger-system curves within this two-state family follows analytically from (4).
